@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Opening in Obsidian…</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:3rem auto;max-width:36rem;padding:0 1rem}a{font-weight:600}</style>
+</head>
+<body>
+<p id="msg">Opening in Obsidian…</p>
+<p><a id="go" href="#">Click here if Obsidian didn't open</a></p>
+<script>
+{
+  // Turns ?vault=NAME&file=PATH into obsidian://open?vault=NAME&file=PATH
+  const q = new URLSearchParams(location.search);
+  const vault = q.get('vault'), file = q.get('file');
+  const msg = document.getElementById('msg'), go = document.getElementById('go');
+  if (!vault || !file) {
+    msg.textContent = 'This link is missing a vault or file name.';
+    go.remove();
+  } else {
+    const url = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(file);
+    go.href = url;
+    msg.textContent = 'Opening "' + file + '" in Obsidian…';
+    location.href = url;
+  }
+}
+</script>
+</body>
+</html>
